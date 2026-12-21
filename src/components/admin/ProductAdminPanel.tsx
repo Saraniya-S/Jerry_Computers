@@ -7,6 +7,7 @@ import { deleteProductAction, deleteVariantAction, saveVariantAction, setArchive
 import { TextField, ToggleCard } from "@/components/forms/controls";
 import type { VariantInput } from "@/lib/admin/product";
 import { ConfirmDialog, dangerButton, ResultAlert, smallButton, smallPrimary, Spinner, useAdminAction } from "./actions-ui";
+import type { CatalogueArea } from "./catalogue/area";
 
 type Variant = { id: string; sku: string; name: string; attributes: { label: string; value: string }[]; price: string; stock: number; isActive: boolean };
 type Draft = Omit<VariantInput, "attributes"> & { attributes: { label: string; value: string }[] };
@@ -14,7 +15,7 @@ type Draft = Omit<VariantInput, "attributes"> & { attributes: { label: string; v
 const blank: Draft = { sku: "", name: "", attributes: [{ label: "", value: "" }], price: "", stock: 0, isActive: true };
 
 /** Variants, archive and delete for one product. */
-export function ProductAdminPanel({ productId, name, archived, deleteBlocker, variants }: { productId: string; name: string; archived: boolean; deleteBlocker: string | null; variants: Variant[] }) {
+export function ProductAdminPanel({ productId, name, archived, deleteBlocker, variants, area = "/admin" }: { productId: string; name: string; archived: boolean; deleteBlocker: string | null; variants: Variant[]; area?: CatalogueArea }) {
   const [editing, setEditing] = useState<{ id: string | null; value: Draft } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { run, busy, result } = useAdminAction();
@@ -57,7 +58,7 @@ export function ProductAdminPanel({ productId, name, archived, deleteBlocker, va
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Link href={`/admin/inventory?product=${productId}`} className="text-xs tabular-nums text-fg-muted hover:text-brand">
+                    <Link href={`${area}/inventory?product=${productId}`} className="text-xs tabular-nums text-fg-muted hover:text-brand">
                       {v.stock} in stock
                     </Link>
                     <button

@@ -10,6 +10,7 @@ import { ProductArt } from "@/components/products/ProductArt";
 import { productCategories, productUses, type ProductCategoryId, type ProductUse } from "@/data/products";
 import { gstRates, slugify, type ProductInput } from "@/lib/admin/product";
 import { ImageUploader } from "./ImageUploader";
+import type { CatalogueArea } from "./catalogue/area";
 
 export type ProductFormValue = Omit<ProductInput, "category" | "uses" | "brandId" | "subcategoryId"> & {
   category: ProductCategoryId | "";
@@ -43,11 +44,11 @@ export const emptyProduct: ProductFormValue = {
   artVariant: 0,
 };
 
-const area =
+const textareaClass =
   "w-full rounded-xl border border-line-strong bg-ink-850 px-3.5 py-3 text-[0.95rem] text-fg placeholder:text-fg-dim focus:border-brand focus:ring-4 focus:ring-[var(--brand-glow)]";
 
 /** Add or edit a product. Saves the whole product at once. */
-export function ProductForm({ id, initial, options, archived = false }: { id: string | null; initial: ProductFormValue; options: ProductFormOptions; archived?: boolean }) {
+export function ProductForm({ id, initial, options, archived = false, area = "/admin" }: { id: string | null; initial: ProductFormValue; options: ProductFormOptions; archived?: boolean; area?: CatalogueArea }) {
   const [v, setV] = useState(initial);
   const [slugTouched, setSlugTouched] = useState(Boolean(id));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -106,7 +107,7 @@ export function ProductForm({ id, initial, options, archived = false }: { id: st
               onChange={(e) => set("brandId", e.target.value)}
               hint={
                 <>
-                  Add brands under <Link href="/admin/brands" className="underline">Brands</Link>.
+                  Add brands under <Link href={`${area}/brands`} className="underline">Brands</Link>.
                 </>
               }
             />
@@ -145,7 +146,7 @@ export function ProductForm({ id, initial, options, archived = false }: { id: st
             <label htmlFor="desc" className="mb-1.5 block text-sm font-medium text-fg">
               Description <span className="font-normal text-fg-dim">· optional</span>
             </label>
-            <textarea id="desc" rows={6} value={v.description} onChange={(e) => set("description", e.target.value)} style={{ outline: "none" }} className={area} />
+            <textarea id="desc" rows={6} value={v.description} onChange={(e) => set("description", e.target.value)} style={{ outline: "none" }} className={textareaClass} />
           </div>
         </Card>
 
@@ -227,7 +228,7 @@ export function ProductForm({ id, initial, options, archived = false }: { id: st
                 <span className="font-semibold tabular-nums">{v.stock}</span> on the shelf
               </p>
               <p className="mt-0.5 text-[0.8rem] text-fg-muted">
-                Restocks and corrections are logged in <Link href={`/admin/inventory?product=${id}`} className="underline">Inventory</Link>.
+                Restocks and corrections are logged in <Link href={`${area}/inventory?product=${id}`} className="underline">Inventory</Link>.
               </p>
             </div>
           ) : (

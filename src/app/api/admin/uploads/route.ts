@@ -1,11 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { can } from "@/lib/server/permissions";
 import { getSessionUser } from "@/lib/server/session";
 import { saveImage, UploadError } from "@/lib/server/uploads";
 
-/** Image upload for admins (product photos, homepage images). Accepts up to 8 files per request. */
+/** Image upload for product photos (admins and e-commerce staff) and homepage images. Accepts up to 8 files per request. */
 export async function POST(request: NextRequest) {
   const user = await getSessionUser();
-  if (!user || user.role !== "admin") return NextResponse.json({ error: "Not allowed." }, { status: 403 });
+  if (!user || !can(user.role, "catalogue.manage")) return NextResponse.json({ error: "Not allowed." }, { status: 403 });
   const form = await request.formData();
   const files = form.getAll("files").filter((f): f is File => f instanceof File).slice(0, 8);
   if (!files.length) return NextResponse.json({ error: "Choose an image to upload." }, { status: 400 });

@@ -7,13 +7,14 @@ import { deleteCategoryAction, saveCategoryAction } from "@/app/admin/categories
 import { SelectField, TextField, ToggleCard } from "@/components/forms/controls";
 import { slugify, type CategoryInput } from "@/lib/admin/product";
 import { ConfirmDialog, dangerButton, ResultAlert, smallButton, smallPrimary, Spinner, useAdminAction } from "./actions-ui";
+import type { CatalogueArea } from "./catalogue/area";
 
 type Cat = { id: string; slug: string; name: string; description: string; parentId: string | null; isActive: boolean; sortOrder: number; products: number };
 type Dept = Cat & { children: Cat[] };
 type Draft = { name: string; slug: string; parentId: string; description: string; isActive: boolean; sortOrder: number };
 
 /** The category tree: fixed departments with editable sub-categories. */
-export function CategoryManager({ tree, initialQuery }: { tree: Dept[]; initialQuery: string }) {
+export function CategoryManager({ tree, initialQuery, area = "/admin" }: { tree: Dept[]; initialQuery: string; area?: CatalogueArea }) {
   const [q, setQ] = useState(initialQuery);
   const [editing, setEditing] = useState<{ id: string | null; value: Draft; slugTouched: boolean } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -101,7 +102,7 @@ export function CategoryManager({ tree, initialQuery }: { tree: Dept[]; initialQ
                     <Lock className="size-3" aria-hidden /> Department
                   </span>
                 </div>
-                <Link href={`/admin/products?category=${d.slug}`} className="text-xs tabular-nums text-fg-muted hover:text-brand">
+                <Link href={`${area}/products?category=${d.slug}`} className="text-xs tabular-nums text-fg-muted hover:text-brand">
                   {d.products} product{d.products === 1 ? "" : "s"}
                 </Link>
               </div>

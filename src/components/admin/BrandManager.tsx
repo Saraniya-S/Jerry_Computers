@@ -8,10 +8,11 @@ import { EmptyState } from "@/components/account/PageHeader";
 import { TextField, ToggleCard } from "@/components/forms/controls";
 import { ConfirmDialog, dangerButton, ResultAlert, smallButton, smallPrimary, Spinner, useAdminAction } from "./actions-ui";
 import { FilterBar, SearchInput } from "./ui";
+import type { CatalogueArea } from "./catalogue/area";
 
 type Brand = { id: string; name: string; isActive: boolean; products: number };
 
-export function BrandManager({ brands, query }: { brands: Brand[]; query: string }) {
+export function BrandManager({ brands, query, area = "/admin" }: { brands: Brand[]; query: string; area?: CatalogueArea }) {
   const [editing, setEditing] = useState<{ id: string | null; name: string; isActive: boolean } | null>(null);
   const [error, setError] = useState<string | undefined>();
   const { run, busy, result } = useAdminAction();
@@ -26,7 +27,7 @@ export function BrandManager({ brands, query }: { brands: Brand[]; query: string
 
   return (
     <>
-      <FilterBar resetHref="/admin/brands">
+      <FilterBar resetHref={`${area}/brands`}>
         <SearchInput value={query} placeholder="Brand name" label="Search brands" />
       </FilterBar>
       <div className="grid gap-4 p-5 sm:p-7">
@@ -68,7 +69,7 @@ export function BrandManager({ brands, query }: { brands: Brand[]; query: string
                   {b.name} {!b.isActive && <span className="ml-1 text-xs text-fg-dim">(inactive)</span>}
                 </span>
                 <span className="flex items-center gap-2">
-                  <Link href={`/admin/products?brand=${b.id}`} className="text-xs tabular-nums text-fg-muted hover:text-brand">
+                  <Link href={`${area}/products?brand=${b.id}`} className="text-xs tabular-nums text-fg-muted hover:text-brand">
                     {b.products} product{b.products === 1 ? "" : "s"}
                   </Link>
                   <button type="button" aria-label={`Edit ${b.name}`} onClick={() => setEditing({ id: b.id, name: b.name, isActive: b.isActive })} className={smallButton}>

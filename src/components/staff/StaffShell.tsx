@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Boxes, LayoutDashboard, Package, Undo2, UserRound, Users } from "lucide-react";
+import { Bell, Boxes, FolderTree, LayoutDashboard, Package, Tags, Undo2, UserRound, Users, Warehouse } from "lucide-react";
 import type { ReactNode } from "react";
 import { DashboardShell, type NavGroup } from "@/components/account/DashboardShell";
 
@@ -15,11 +15,17 @@ const groups: NavGroup[] = [
     ],
   },
   {
-    label: "Lookup",
+    label: "Catalogue",
     items: [
-      { href: "/staff/products", label: "Products & stock", icon: Boxes },
-      { href: "/staff/customers", label: "Customers", icon: Users },
+      { href: "/staff/products", label: "Products", icon: Boxes },
+      { href: "/staff/inventory", label: "Inventory", icon: Warehouse },
+      { href: "/staff/categories", label: "Categories", icon: FolderTree },
+      { href: "/staff/brands", label: "Brands", icon: Tags },
     ],
+  },
+  {
+    label: "Lookup",
+    items: [{ href: "/staff/customers", label: "Customers", icon: Users }],
   },
   {
     label: "Account",

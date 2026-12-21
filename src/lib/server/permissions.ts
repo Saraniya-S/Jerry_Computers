@@ -17,8 +17,10 @@ export const permissions = {
   "payments.refund": ["admin"],
   /** Read-only product and stock lookup. */
   "catalogue.view": ["admin", "ecommerce_staff"],
-  "catalogue.manage": ["admin"],
-  "inventory.adjust": ["admin"],
+  /** Products (add, edit, photos, variants, archive, delete), categories and brands. */
+  "catalogue.manage": ["admin", "ecommerce_staff"],
+  /** Restocks, corrections and write-offs, logged with who made them. */
+  "inventory.adjust": ["admin", "ecommerce_staff"],
   /** Read-only customer lookup for processing orders. */
   "customers.view": ["admin", "ecommerce_staff"],
   "customers.manage": ["admin"],
