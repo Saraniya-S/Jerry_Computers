@@ -27,7 +27,7 @@ export const navLinks: NavLink[] = [
 
 export const policyLinks = [
   { label: "Privacy policy", href: "/policies/privacy" },
-  { label: "Terms of use", href: "/policies/terms" },
+  { label: "Terms and conditions", href: "/policies/terms" },
   { label: "Shipping policy", href: "/policies/shipping" },
   { label: "Returns policy", href: "/policies/returns" },
   { label: "Service policy", href: "/policies/service" },

@@ -228,6 +228,15 @@ export function RequestDashboard({ services, shop, visitArea, account, signedInA
             </div>
           )}
           {step === 3 && !account && !signedInAsStaff && !result && <SignInPrompt />}
+          {step === 3 && (
+            <p className="text-xs leading-relaxed text-fg-dim">
+              By submitting you agree to our{" "}
+              <Link href="/policies/service" target="_blank" className="text-fg-muted underline underline-offset-2 hover:text-fg">
+                Service policy
+              </Link>
+              . Please back up your data first — repairs can erase it. Service charges and parts fitted are not refundable once the work is done.
+            </p>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
             {step > 0 ? (

@@ -145,8 +145,29 @@ export function CheckoutForm({ items, addresses, store, onlineAvailable }: { ite
             <FormAlert>{state.error}</FormAlert>
           </div>
         )}
+        <div role="note" className="mt-4 rounded-xl border border-amber-600/30 bg-amber-500/[0.07] p-3 text-xs leading-relaxed text-fg-muted">
+          <strong className="font-medium text-fg">No returns or exchanges.</strong> Goods once sold will not be taken back. Faults are handled under
+          the manufacturer&apos;s warranty.
+        </div>
         {addresses.length > 0 && options.length > 0 ? (
-          <SubmitButton pendingLabel="Placing order…">{payment === "online" ? "Place order and pay" : "Place order"}</SubmitButton>
+          <>
+            <SubmitButton pendingLabel="Placing order…">{payment === "online" ? "Place order and pay" : "Place order"}</SubmitButton>
+            <p className="mt-3 text-center text-xs leading-relaxed text-fg-dim">
+              By placing this order you agree to our{" "}
+              <Link href="/policies/terms" target="_blank" className="text-fg-muted underline underline-offset-2 hover:text-fg">
+                Terms and conditions
+              </Link>
+              ,{" "}
+              <Link href="/policies/returns" target="_blank" className="text-fg-muted underline underline-offset-2 hover:text-fg">
+                Returns policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/policies/shipping" target="_blank" className="text-fg-muted underline underline-offset-2 hover:text-fg">
+                Shipping policy
+              </Link>
+              .
+            </p>
+          </>
         ) : (
           <p className="mt-4 text-center text-sm text-fg-dim">Add a delivery address to place your order.</p>
         )}

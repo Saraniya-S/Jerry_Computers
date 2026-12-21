@@ -95,6 +95,13 @@ async function Product({ params }: Pick<PageProps<"/products/[slug]">, "params">
             <Assurance icon={<Wrench className="size-4" aria-hidden />} title="Service from us" text="Repairs and support at the same shop" />
             <Assurance icon={<ShieldCheck className="size-4" aria-hidden />} title="Genuine hardware" text="Sourced and checked by our team" />
           </ul>
+          <p className="mt-4 text-xs leading-relaxed text-fg-dim">
+            <strong className="font-medium text-fg-muted">No returns or exchanges</strong> — goods once sold will not be taken back. Warranty as per the
+            manufacturer&apos;s terms; physical damage is not covered.{" "}
+            <Link href="/policies/returns" className="text-fg-muted underline underline-offset-2 hover:text-fg">
+              Returns policy
+            </Link>
+          </p>
         </div>
       </div>
 
